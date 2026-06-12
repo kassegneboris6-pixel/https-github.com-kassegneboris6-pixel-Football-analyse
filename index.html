@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Analysis — B2K Studios</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #080f09;
+  --bg2:       #0c1510;
+  --card:      #101a11;
+  --card2:     #131f14;
+  --border:    #1c2e1e;
+  --border2:   #243826;
+  --g1:        #00ff87;
+  --g2:        #00c853;
+  --g3:        #1b5e20;
+  --g-glow:    rgba(0,255,135,0.18);
+  --g-glow2:   rgba(0,255,135,0.06);
+  --amber:     #ffd600;
+  --red:       #ff1744;
+  --blue:      #40c4ff;
+  --text:      #e0f2e1;
+  --muted:     #5a8060;
+  --muted2:    #3d5c40;
+  --white:     #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND TEXTURE ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0,200,83,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 90% 80%, rgba(0,255,135,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative; z-index: 10;
+  background: linear-gradient(180deg, #060d07 0%, var(--bg) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+
+.b2k-logo {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--g1), var(--g2));
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 16px rgba(0,255,135,0.35);
+  flex-shrink: 0;
+}
+.b2k-logo svg { width: 22px; height: 22px; }
+
+.header-titles { line-height: 1.2; }
+.header-titles .app-name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--white); letter-spacing: 0.03em;
+}
+.header-titles .app-name span { color: var(--g1); }
+.header-titles .studio-name {
+  font-size: 10px; font-weight: 500;
+  color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase;
+}
+
+.header-badge {
+  font-size: 10px; font-weight: 600;
+  padding: 4px 10px; border-radius: 20px;
+  background: var(--g-glow);
+  border: 1px solid rgba(0,255,135,0.2);
+  color: var(--g1); letter-spacing: 0.08em;
+}
+
+/* ── MAIN ── */
+.main { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 32px 18px 80px; }
+
+/* ── HERO ── */
+.hero {
+  text-align: center;
+  padding: 40px 20px 36px;
+  margin-bottom: 28px;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--g2);
+  margin-bottom: 14px;
+}
+.hero-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(26px, 6vw, 42px);
+  font-weight: 900; line-height: 1.1;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.hero-title .delta {
+  color: var(--g1);
+  text-shadow: 0 0 24px rgba(0,255,135,0.5);
+}
+.hero-sub {
+  font-size: 14px; color: var(--muted);
+  line-height: 1.6; max-width: 400px; margin: 0 auto;
+}
+
+/* ── SEARCH CARD ── */
+.search-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 28px 28px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.search-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--g2), var(--g1), var(--g2), transparent);
+}
+
+.section-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 22px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-eyebrow::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* TEAM INPUTS */
+.team-inputs {
+  display: grid;
+  grid-template-columns: 1fr 52px 1fr;
+  gap: 14px; align-items: end;
+  margin-bottom: 22px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted);
+  margin-bottom: 8px;
+}
+.input-wrap {
+  position: relative;
+}
+.input-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 18px; pointer-events: none;
+}
+.input-wrap input {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 13px 14px 13px 44px;
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px; font-weight: 500;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.input-wrap input:focus {
+  border-color: var(--g2);
+  box-shadow: 0 0 0 3px rgba(0,200,83,0.12);
+}
+.input-wrap input::placeholder { color: var(--muted2); font-weight: 400; }
+
+.vs-col {
+  display: flex; align-items: center; justify-content: center;
+  padding-bottom: 2px;
+}
+.vs-circle {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+/* TYPE TOGGLE */
+.type-row {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 22px; flex-wrap: wrap;
+}
+.type-label {
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  letter-spacing: 0.06em;
+}
+.toggle-group {
+  display: flex;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  overflow: hidden; padding: 3px; gap: 3px;
+}
+.toggle-group button {
+  padding: 7px 16px;
+  background: transparent; border: none;
+  color: var(--muted);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px; font-weight: 500;
+  border-radius: 7px;
+  cursor: pointer; transition: all 0.2s;
+}
+.toggle-group button.active {
+  background: linear-gradient(135deg, #0a2e12, #0f3d18);
+  color: var(--g1);
+  border: 1px solid rgba(0,255,135,0.2);
+}
+
+/* ANALYZE BUTTON */
+.analyze-btn {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--g2), var(--g1));
+  border: none; border-radius: 14px;
+  color: #050e06;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 4px 20px rgba(0,200,83,0.25);
+  position: relative; overflow: hidden;
+}
+.analyze-btn::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+}
+.analyze-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(0,200,83,0.35); }
+.analyze-btn:active { transform: translateY(0); }
+.analyze-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+.btn-icon { font-size: 18px; position: relative; z-index: 1; }
+.btn-text { position: relative; z-index: 1; }
+
+/* ERROR */
+.error-box {
+  display: none; margin-top: 14px;
+  background: rgba(255,23,68,0.08);
+  border: 1px solid rgba(255,23,68,0.25);
+  border-radius: 10px;
+  padding: 13px 16px;
+  color: #ff6b87; font-size: 13px; line-height: 1.5;
+}
+.error-box.show { display: block; }
+
+/* ── LOADER ── */
+.loader { display: none; text-align: center; padding: 48px 20px; }
+.loader.show { display: block; }
+.loader-visual {
+  position: relative; width: 56px; height: 56px;
+  margin: 0 auto 18px;
+}
+.loader-ring {
+  position: absolute; inset: 0;
+  border: 2px solid var(--border2);
+  border-top-color: var(--g1);
+  border-radius: 50%;
+  animation: spin 0.85s linear infinite;
+}
+.loader-ring2 {
+  position: absolute; inset: 8px;
+  border: 2px solid transparent;
+  border-bottom-color: var(--g2);
+  border-radius: 50%;
+  animation: spin 1.2s linear infinite reverse;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader-label {
+  font-size: 13px; color: var(--muted); line-height: 1.6;
+}
+.loader-step {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 11px; letter-spacing: 0.1em;
+  color: var(--g2); font-weight: 600;
+}
+
+/* ── RESULTS ── */
+#results { display: none; }
+#results.show { display: block; }
+
+/* MATCHUP CARD */
+.matchup-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  margin-bottom: 16px;
+  position: relative; overflow: hidden;
+}
+.matchup-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--g2), var(--g1), var(--g2), transparent);
+}
+.matchup-inner {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.team-col { text-align: center; flex: 1; }
+.team-flag-big { font-size: 48px; display: block; margin-bottom: 10px; line-height: 1; }
+.team-name-big {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--white); text-transform: uppercase; letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.team-rating-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+}
+.r-good { background: rgba(0,255,135,0.12); border: 1px solid rgba(0,255,135,0.2); color: var(--g1); }
+.r-mid  { background: rgba(255,214,0,0.1); border: 1px solid rgba(255,214,0,0.2); color: var(--amber); }
+.r-bad  { background: rgba(255,23,68,0.1); border: 1px solid rgba(255,23,68,0.2); color: var(--red); }
+
+.vs-divider { padding: 0 16px; text-align: center; }
+.vs-big {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 24px; font-weight: 900;
+  color: var(--muted); display: block;
+  letter-spacing: 0.1em;
+}
+.match-type-tag {
+  display: inline-block; margin-top: 6px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--muted2);
+  border: 1px solid var(--border2);
+  border-radius: 4px; padding: 2px 8px;
+}
+
+/* DELTA CARD */
+.delta-card {
+  border-radius: 20px;
+  padding: 26px 24px;
+  margin-bottom: 16px;
+  border: 1px solid;
+  position: relative; overflow: hidden;
+  text-align: center;
+}
+.delta-card::after {
+  content: '∆';
+  position: absolute; right: -10px; top: -20px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 120px; font-weight: 900;
+  opacity: 0.04; color: var(--white);
+  pointer-events: none;
+}
+.delta-eyebrow {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.18em;
+  text-transform: uppercase; margin-bottom: 20px; opacity: 0.6;
+}
+.delta-scores {
+  display: flex; justify-content: center; gap: 56px; margin-bottom: 18px;
+}
+.delta-item { text-align: center; }
+.delta-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 52px; font-weight: 900; line-height: 1;
+  display: block;
+}
+.delta-team-name {
+  font-size: 12px; font-weight: 500; margin-top: 6px;
+  opacity: 0.65; letter-spacing: 0.06em;
+}
+.delta-formula {
+  font-size: 11px; opacity: 0.45; margin-bottom: 16px;
+  letter-spacing: 0.06em;
+}
+.delta-verdict-pill {
+  display: inline-block;
+  padding: 8px 24px; border-radius: 30px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 16px; font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+/* STATS SECTION */
+.stats-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.stats-block-header {
+  padding: 12px 20px;
+  background: var(--card2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 160px 1fr;
+  align-items: center;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+  transition: background 0.15s;
+}
+.stat-row:last-child { border-bottom: none; }
+.stat-row:hover { background: rgba(255,255,255,0.015); }
+
+.sv-left {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px; font-weight: 700;
+  text-align: left;
+}
+.sv-right {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px; font-weight: 700;
+  text-align: right;
+}
+.sl-center {
+  font-size: 11px; font-weight: 500; color: var(--muted);
+  text-align: center; line-height: 1.4;
+}
+.tag-green {
+  display: inline-block; padding: 2px 10px;
+  border-radius: 6px; font-size: 15px;
+  background: rgba(0,255,135,0.1);
+  color: var(--g1);
+  border: 1px solid rgba(0,255,135,0.15);
+}
+.tag-blue {
+  display: inline-block; padding: 2px 10px;
+  border-radius: 6px; font-size: 15px;
+  background: rgba(64,196,255,0.1);
+  color: var(--blue);
+  border: 1px solid rgba(64,196,255,0.15);
+}
+
+/* PREDICTION CARD */
+.pred-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 26px;
+  margin-bottom: 16px;
+  position: relative; overflow: hidden;
+}
+.pred-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, #ffd600, transparent);
+}
+.pred-header {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--amber);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.pred-text {
+  font-size: 14px; line-height: 1.75; color: #b0cdb2; margin-bottom: 18px;
+}
+.pred-text strong { color: var(--white); }
+.pred-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 14px; border-radius: 8px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.chip-g  { background: rgba(0,255,135,0.1); border: 1px solid rgba(0,255,135,0.2); color: var(--g1); }
+.chip-a  { background: rgba(255,214,0,0.1); border: 1px solid rgba(255,214,0,0.2); color: var(--amber); }
+.chip-b  { background: rgba(64,196,255,0.1); border: 1px solid rgba(64,196,255,0.2); color: var(--blue); }
+
+/* FOOTER */
+.app-footer {
+  text-align: center; padding: 32px 0 16px;
+  font-size: 11px; color: var(--muted2);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.app-footer span { color: var(--muted); }
+
+/* RESPONSIVE */
+@media (max-width: 580px) {
+  .team-inputs { grid-template-columns: 1fr; }
+  .vs-col { display: none; }
+  .delta-scores { gap: 28px; }
+  .delta-num { font-size: 40px; }
+  .stat-row { grid-template-columns: 1fr 120px 1fr; padding: 10px 14px; }
+  .hero-title { font-size: 26px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <div class="b2k-logo">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="10" stroke="#050e06" stroke-width="1.5"/>
+        <path d="M7 7h4.5a2.5 2.5 0 010 5H7V7z" fill="#050e06"/>
+        <path d="M7 12h5a2.5 2.5 0 010 5H7v-5z" fill="#050e06"/>
+        <path d="M14 7l4 5-4 5" stroke="#050e06" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="header-titles">
+      <div class="app-name">Football <span>Analysis</span></div>
+      <div class="studio-name">by B2K Studios</div>
+    </div>
+  </div>
+  <div class="header-badge">∆ PRÉDICTIONS</div>
+</header>
+
+<div class="main">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Analyse statistique avancée</div>
+    <div class="hero-title">PRÉDISEZ LE MATCH<br>AVEC LE FACTEUR <span class="delta">∆</span></div>
+    <p class="hero-sub">Sélections nationales ou clubs — entrez deux équipes et obtenez une analyse complète basée sur leurs statistiques récentes.</p>
+  </div>
+
+  <!-- SEARCH CARD -->
+  <div class="search-card">
+    <div class="section-eyebrow">Configurer l'analyse</div>
+
+    <div class="team-inputs">
+      <div class="input-group">
+        <label>Équipe 1</label>
+        <div class="input-wrap">
+          <span class="input-icon">🏴</span>
+          <input type="text" id="team1" placeholder="ex: France, PSG…" autocomplete="off">
+        </div>
+      </div>
+      <div class="vs-col">
+        <div class="vs-circle">VS</div>
+      </div>
+      <div class="input-group">
+        <label>Équipe 2</label>
+        <div class="input-wrap">
+          <span class="input-icon">🏴</span>
+          <input type="text" id="team2" placeholder="ex: Espagne, Real…" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <div class="type-row">
+      <span class="type-label">Type :</span>
+      <div class="toggle-group">
+        <button class="active" id="btn-national" onclick="setType('national')">🌍 Sélections nationales</button>
+        <button id="btn-club" onclick="setType('club')">🏟️ Clubs</button>
+      </div>
+    </div>
+
+    <button class="analyze-btn" id="analyzeBtn" onclick="analyzeMatch()">
+      <span class="btn-icon">⚡</span>
+      <span class="btn-text">Analyser &amp; Prédire</span>
+    </button>
+    <div class="error-box" id="errorBox"></div>
+  </div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-visual">
+      <div class="loader-ring"></div>
+      <div class="loader-ring2"></div>
+    </div>
+    <div class="loader-label" id="loaderMsg">Collecte des données…</div>
+    <span class="loader-step" id="loaderStep"></span>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="results">
+    <div class="matchup-card" id="matchupHeader"></div>
+    <div class="delta-card" id="deltaBanner"></div>
+    <div id="statsContainer"></div>
+    <div class="pred-card" id="predictionBox"></div>
+  </div>
+
+</div>
+
+<footer class="app-footer">Football Analysis &nbsp;·&nbsp; <span>B2K Studios</span> &nbsp;·&nbsp; Powered by AI</footer>
+
+<script>
+let teamType = 'national';
+
+function setType(t) {
+  teamType = t;
+  document.getElementById('btn-national').classList.toggle('active', t === 'national');
+  document.getElementById('btn-club').classList.toggle('active', t === 'club');
+}
+
+function showLoader(msg, step) {
+  document.getElementById('loader').classList.add('show');
+  document.getElementById('loaderMsg').textContent = msg;
+  document.getElementById('loaderStep').textContent = step || '';
+  document.getElementById('results').classList.remove('show');
+}
+function hideLoader() { document.getElementById('loader').classList.remove('show'); }
+function showError(msg) {
+  const b = document.getElementById('errorBox');
+  b.textContent = '⚠ ' + msg; b.classList.add('show');
+}
+function hideError() { document.getElementById('errorBox').classList.remove('show'); }
+
+async function analyzeMatch() {
+  const t1 = document.getElementById('team1').value.trim();
+  const t2 = document.getElementById('team2').value.trim();
+  if (!t1 || !t2) { showError('Remplis les deux champs avant de lancer l\'analyse.'); return; }
+  hideError();
+  document.getElementById('analyzeBtn').disabled = true;
+  try {
+    showLoader('Analyse en cours…', 'ÉTAPE 1/2 — ' + t1.toUpperCase());
+    const d1 = await callClaude(teamPrompt(t1, 'team1'));
+    showLoader('Analyse en cours…', 'ÉTAPE 2/2 — ' + t2.toUpperCase());
+    const d2 = await callClaude(teamPrompt(t2, 'team2'));
+    hideLoader();
+    renderResults({ team1: d1.team1, team2: d2.team2 });
+  } catch(e) {
+    hideLoader();
+    showError('Erreur : ' + e.message);
+  } finally {
+    document.getElementById('analyzeBtn').disabled = false;
+  }
+}
+
+async function callClaude(prompt) {
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 2000,
+      messages: [{ role: "user", content: prompt }]
+    })
+  });
+  const data = await res.json();
+  if (!data.content?.[0]) throw new Error("Réponse API invalide");
+  let text = data.content.map(i => i.text || '').join('').replace(/```json|```/g, '').trim();
+  const m = text.match(/\{[\s\S]*\}/);
+  if (!m) throw new Error("Format JSON invalide");
+  return JSON.parse(m[0]);
+}
+
+function teamPrompt(name, key) {
+  const tl = teamType === 'national' ? 'la sélection nationale' : 'le club';
+  return `Analyste football. Stats récentes (6 derniers matchs) pour ${tl} "${name}".
+JSON UNIQUEMENT, sans texte, sans backticks :
+{"${key}":{"name":"${name}","flag":"🏳️","matches":6,"rating":7.1,"resume":{"buts_marques":12,"buts_encaisses":7,"passes_decisives":8},"attaque":{"buts_par_match":2.0,"tirs_cadres_par_match":4.0,"grosses_occasions_par_match":2.2,"grosses_occasions_ratees":1.0},"passes":{"possession":52.0,"passes_precises_par_match":400,"precision_passes":82.0,"passes_longues_par_match":20.0,"precision_passes_longues":50.0},"defense":{"cage_inviolee":2,"buts_encaisses_par_match":1.2,"interceptions_par_match":7.0,"tacles_par_match":16.0,"degagements_par_match":18.0,"buts_sur_penalty_concedes":0,"arrets_par_match":2.2},"autre":{"duels_remportes_par_match":50.0,"taux_duels":52.0,"fautes_par_match":10.0,"hors_jeux_par_match":1.5,"corners_par_match":5.0,"rentrees_touche_par_match":20.0,"cartons_jaunes_par_match":1.8,"cartons_rouges":0},"recents":[{"adversaire":"A","buts_marques":2,"buts_encaisses":1},{"adversaire":"B","buts_marques":1,"buts_encaisses":0},{"adversaire":"C","buts_marques":3,"buts_encaisses":2},{"adversaire":"D","buts_marques":2,"buts_encaisses":1},{"adversaire":"E","buts_marques":1,"buts_encaisses":2},{"adversaire":"F","buts_marques":3,"buts_encaisses":1}]}}
+Remplace les valeurs par les vraies données de "${name}". Emoji drapeau réel. UNIQUEMENT le JSON.`;
+}
+
+function calcDelta(team) {
+  const r = team.recents || [];
+  if (!r.length) return 0;
+  return +(r.reduce((s,m) => s + (m.buts_marques||0) - (m.buts_encaisses||0), 0)).toFixed(1);
+}
+
+function rClass(r) {
+  return r >= 7 ? 'r-good' : r >= 5.5 ? 'r-mid' : 'r-bad';
+}
+
+function renderResults(data) {
+  const t1 = data.team1, t2 = data.team2;
+  const d1 = calcDelta(t1), d2 = calcDelta(t2);
+
+  // MATCHUP
+  document.getElementById('matchupHeader').innerHTML = `
+    <div class="matchup-inner">
+      <div class="team-col">
+        <span class="team-flag-big">${t1.flag || '🏳️'}</span>
+        <div class="team-name-big">${t1.name}</div>
+        <span class="team-rating-badge ${rClass(t1.rating)}">⭐ ${t1.rating}</span>
+      </div>
+      <div class="vs-divider">
+        <span class="vs-big">VS</span>
+        <span class="match-type-tag">${teamType === 'national' ? 'Sélections' : 'Clubs'}</span>
+      </div>
+      <div class="team-col">
+        <span class="team-flag-big">${t2.flag || '🏳️'}</span>
+        <div class="team-name-big">${t2.name}</div>
+        <span class="team-rating-badge ${rClass(t2.rating)}">⭐ ${t2.rating}</span>
+      </div>
+    </div>`;
+
+  // DELTA
+  const c1 = d1 > d2 ? 'var(--g1)' : d1 < d2 ? 'var(--red)' : 'var(--amber)';
+  const c2 = d2 > d1 ? 'var(--g1)' : d2 < d1 ? 'var(--red)' : 'var(--amber)';
+  let verdict, bgCol, borderCol, pillBg;
+  if (d1 > d2) {
+    verdict = `${t1.name} Favori`;
+    bgCol = 'rgba(0,200,83,0.07)'; borderCol = 'rgba(0,255,135,0.2)'; pillBg = 'rgba(0,255,135,0.15)';
+  } else if (d2 > d1) {
+    verdict = `${t2.name} Favori`;
+    bgCol = 'rgba(64,196,255,0.07)'; borderCol = 'rgba(64,196,255,0.2)'; pillBg = 'rgba(64,196,255,0.15)';
+  } else {
+    verdict = 'Match Équilibré';
+    bgCol = 'rgba(255,214,0,0.07)'; borderCol = 'rgba(255,214,0,0.2)'; pillBg = 'rgba(255,214,0,0.15)';
+  }
+  const db = document.getElementById('deltaBanner');
+  db.style.cssText = `background:${bgCol};border-color:${borderCol}`;
+  db.innerHTML = `
+    <div class="delta-eyebrow">Facteur ∆ — Forme récente</div>
+    <div class="delta-scores">
+      <div class="delta-item">
+        <span class="delta-num" style="color:${c1}">${d1>=0?'+':''}${d1}</span>
+        <div class="delta-team-name">${t1.name}</div>
+      </div>
+      <div class="delta-item">
+        <span class="delta-num" style="color:${c2}">${d2>=0?'+':''}${d2}</span>
+        <div class="delta-team-name">${t2.name}</div>
+      </div>
+    </div>
+    <div class="delta-formula">∆ = Buts marqués − Buts encaissés (matchs récents)</div>
+    <span class="delta-verdict-pill" style="background:${pillBg};color:var(--white)">${verdict}</span>`;
+
+  // STATS
+  const container = document.getElementById('statsContainer');
+  container.innerHTML = '';
+
+  const mkSection = (title, rows) => {
+    const s = document.createElement('div');
+    s.className = 'stats-block';
+    s.innerHTML = `<div class="stats-block-header">${title}</div>`;
+    rows.forEach(r => {
+      const lc = (parseFloat(r.v1) > parseFloat(r.v2)) ? 'tag-green' : '';
+      const rc = (parseFloat(r.v2) > parseFloat(r.v1)) ? 'tag-blue' : '';
+      const row = document.createElement('div');
+      row.className = 'stat-row';
+      row.innerHTML = `
+        <div class="sv-left"><span class="${lc}">${r.v1}</span></div>
+        <div class="sl-center">${r.label}</div>
+        <div class="sv-right"><span class="${rc}">${r.v2}</span></div>`;
+      s.appendChild(row);
+    });
+    return s;
+  };
+
+  container.appendChild(mkSection('📋 Résumé', [
+    { label: 'Matchs joués', v1: t1.matches, v2: t2.matches },
+    { label: 'Buts marqués', v1: t1.resume.buts_marques, v2: t2.resume.buts_marques },
+    { label: 'Buts encaissés', v1: t1.resume.buts_encaisses, v2: t2.resume.buts_encaisses },
+    { label: 'Passes décisives', v1: t1.resume.passes_decisives, v2: t2.resume.passes_decisives },
+  ]));
+  container.appendChild(mkSection('⚽ Attaque', [
+    { label: 'Buts / match', v1: t1.attaque.buts_par_match, v2: t2.attaque.buts_par_match },
+    { label: 'Tirs cadrés / match', v1: t1.attaque.tirs_cadres_par_match, v2: t2.attaque.tirs_cadres_par_match },
+    { label: 'Grosses occasions / match', v1: t1.attaque.grosses_occasions_par_match, v2: t2.attaque.grosses_occasions_par_match },
+    { label: 'Occasions ratées / match', v1: t1.attaque.grosses_occasions_ratees, v2: t2.attaque.grosses_occasions_ratees },
+  ]));
+  container.appendChild(mkSection('🎯 Passes', [
+    { label: 'Possession (%)', v1: t1.passes.possession+'%', v2: t2.passes.possession+'%' },
+    { label: 'Passes précises / match', v1: `${t1.passes.passes_precises_par_match} (${t1.passes.precision_passes}%)`, v2: `${t2.passes.passes_precises_par_match} (${t2.passes.precision_passes}%)` },
+    { label: 'Passes longues précises', v1: `${t1.passes.passes_longues_par_match} (${t1.passes.precision_passes_longues}%)`, v2: `${t2.passes.passes_longues_par_match} (${t2.passes.precision_passes_longues}%)` },
+  ]));
+  container.appendChild(mkSection('🛡️ Défense', [
+    { label: 'Cage inviolée', v1: t1.defense.cage_inviolee, v2: t2.defense.cage_inviolee },
+    { label: 'Buts encaissés / match', v1: t1.defense.buts_encaisses_par_match, v2: t2.defense.buts_encaisses_par_match },
+    { label: 'Interceptions / match', v1: t1.defense.interceptions_par_match, v2: t2.defense.interceptions_par_match },
+    { label: 'Tacles / match', v1: t1.defense.tacles_par_match, v2: t2.defense.tacles_par_match },
+    { label: 'Dégagements / match', v1: t1.defense.degagements_par_match, v2: t2.defense.degagements_par_match },
+    { label: 'Arrêts / match', v1: t1.defense.arrets_par_match, v2: t2.defense.arrets_par_match },
+    { label: 'Buts sur penalty concédés', v1: t1.defense.buts_sur_penalty_concedes, v2: t2.defense.buts_sur_penalty_concedes },
+  ]));
+  container.appendChild(mkSection('🔢 Autre', [
+    { label: 'Duels remportés / match', v1: `${t1.autre.duels_remportes_par_match} (${t1.autre.taux_duels}%)`, v2: `${t2.autre.duels_remportes_par_match} (${t2.autre.taux_duels}%)` },
+    { label: 'Fautes / match', v1: t1.autre.fautes_par_match, v2: t2.autre.fautes_par_match },
+    { label: 'Hors-jeux / match', v1: t1.autre.hors_jeux_par_match, v2: t2.autre.hors_jeux_par_match },
+    { label: 'Corners / match', v1: t1.autre.corners_par_match, v2: t2.autre.corners_par_match },
+    { label: 'Rentrées de touche / match', v1: t1.autre.rentrees_touche_par_match, v2: t2.autre.rentrees_touche_par_match },
+    { label: 'Cartons jaunes / match', v1: t1.autre.cartons_jaunes_par_match, v2: t2.autre.cartons_jaunes_par_match },
+    { label: 'Cartons rouges', v1: t1.autre.cartons_rouges, v2: t2.autre.cartons_rouges },
+  ]));
+
+  // PREDICTION
+  const leader = d1 > d2 ? t1 : d2 > d1 ? t2 : null;
+  const bestAtk = t1.attaque.buts_par_match >= t2.attaque.buts_par_match ? t1 : t2;
+  const bestDef = t1.defense.buts_encaisses_par_match <= t2.defense.buts_encaisses_par_match ? t1 : t2;
+  const dVal = leader ? (leader === t1 ? d1 : d2) : 0;
+  const s1 = Math.round(t1.attaque.buts_par_match * 10) / 10;
+  const s2 = Math.round(t2.attaque.buts_par_match * 10) / 10;
+
+  let txt = leader
+    ? `<strong>${leader.name}</strong> ressort avec le meilleur facteur ∆ (<strong>${dVal>=0?'+':''}${dVal}</strong>), ce qui traduit une nette supériorité offensive sur les matchs récents. En attaque, <strong>${bestAtk.name}</strong> est la plus prolifique avec <strong>${bestAtk.attaque.buts_par_match} buts/match</strong> et <strong>${bestAtk.attaque.tirs_cadres_par_match} tirs cadrés/match</strong>. Défensivement, <strong>${bestDef.name}</strong> est la plus solide avec seulement <strong>${bestDef.defense.buts_encaisses_par_match} buts encaissés/match</strong>.`
+    : `Les deux équipes présentent un facteur ∆ identique — affrontement très serré en perspective. <strong>${bestAtk.name}</strong> dispose d'un léger avantage offensif (${bestAtk.attaque.buts_par_match} buts/match), tandis que <strong>${bestDef.name}</strong> défend mieux (${bestDef.defense.buts_encaisses_par_match} buts encaissés/match).`;
+
+  document.getElementById('predictionBox').innerHTML = `
+    <div class="pred-header">🔮 Analyse Prédictive</div>
+    <p class="pred-text">${txt}</p>
+    <div class="pred-chips">
+      <span class="chip chip-g">Score estimé : ${t1.name} ${s1} – ${s2} ${t2.name}</span>
+      <span class="chip chip-a">∆ ${t1.name} : ${d1>=0?'+':''}${d1}</span>
+      <span class="chip chip-b">∆ ${t2.name} : ${d2>=0?'+':''}${d2}</span>
+      ${leader ? `<span class="chip chip-g">Favori : ${leader.name}</span>` : '<span class="chip chip-a">Match nul possible</span>'}
+    </div>`;
+
+  document.getElementById('results').classList.add('show');
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Enter') analyzeMatch(); });
+</script>
+</body>
+</html>
